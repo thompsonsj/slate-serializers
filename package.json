@@ -12,23 +12,23 @@
   "dependencies": {
     "@testing-library/jest-dom": "^6.9.1",
     "css-select": "^7.0.0",
-    "dom-serializer": "^3.1.1",
+    "dom-serializer": "^3.2.0",
     "domhandler": "^6.0.1",
-    "domutils": "^4.0.2",
+    "domutils": "^4.1.2",
     "html-entities": "^2.6.0",
     "htmlparser2": "^12.0.0",
-    "postcss": "8.5.33",
+    "postcss": "8.5.34",
     "postcss-js": "^5.1.1",
     "react": ">=16",
     "react-dom": ">=16",
-    "rollup": "4.68.8",
+    "rollup": "4.70.1",
     "slate": "^0.126.2",
     "slate-hyperscript": "^0.125.0",
     "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.13",
-    "@babel/preset-react": "^7.29.7",
+    "@babel/core": "^7.29.17",
+    "@babel/preset-react": "^7.29.17",
     "@nx/eslint": "24.0.7",
     "@nx/eslint-plugin": "24.0.7",
     "@nx/js": "24.0.7",
@@ -36,7 +36,7 @@
     "@nx/vitest": "24.0.7",
     "@nx/workspace": "24.0.7",
     "@swc-node/register": "1.12.1",
-    "@swc/core": "^1.16.22",
+    "@swc/core": "^1.16.30",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^25.9.12",
@@ -44,7 +44,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9.39.5",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.2.0",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-react": "7.37.5",
@@ -55,11 +55,11 @@
     "markdown-it": "^15.0.3",
     "ngx-deploy-npm": "^9.2.1",
     "nx": "24.0.7",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "ts-node": "10.9.2",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.74.0",
-    "vite": "^8.4.0",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
@@ -68,7 +68,13 @@
     "react-dom": ">=16"
   },
   "overrides": {
-    "smol-toml": "1.9.1"
+    "smol-toml": "1.9.1",
+    "nx": {
+      "minimatch": "11.0.10"
+    },
+    "@nx/devkit": {
+      "minimatch": "11.0.10"
+    }
   },
   "nx": {
     "includedScripts": []
