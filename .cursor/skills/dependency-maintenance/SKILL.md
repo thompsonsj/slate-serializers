@@ -30,7 +30,14 @@ For each open alert:
 1. Find the parent. Prefer a same-major parent upgrade, `npm update <pkg>` when the declared range already includes the patch, or drop an unused optional peer from the lockfile (do not `npm uninstall` a peer that is not a direct dep; strip the installed package from the lockfile and `npm install` so it is not re-added).
 2. If that cannot work and Dependabot already opened a security PR, merge it (or take the same version in this PR and close theirs as superseded).
 3. Override only for an exact parent pin (`"minimatch": "11.0.8"`) when a patched version exists, tests pass, and there is no Dependabot PR. Keep overrides scoped to that parent. Do not blanket-override `minimatch` (ESLint still uses 3.x).
-4. Otherwise dismiss with `gh api --method PATCH repos/thompsonsj/slate-serializers/dependabot/alerts/<n>` (`tolerable_risk`, `not_used`, or `inaccurate`). Dismiss after the fix PR merges when the remaining copy is toolchain-only.
+4. Otherwise dismiss with a reason (`tolerable_risk`, `not_used`, or `inaccurate`). GitHub requires `state` and `dismissed_reason`. Dismiss after the fix PR merges when the remaining copy is toolchain-only:
+
+```bash
+gh api --method PATCH repos/thompsonsj/slate-serializers/dependabot/alerts/<n> \
+  -f state=dismissed \
+  -f dismissed_reason=tolerable_risk \
+  -f dismissed_comment='<why this copy is leftover / not reachable>'
+```
 
 Known leftover: glob 8.1.0 under `@nx/rollup` → `@rollup/plugin-commonjs@25` (`glob@^8.0.3`). Patched line is 14.0.6. Dismiss, do not override to glob 14.
 
@@ -50,12 +57,11 @@ Do not run `npm audit fix --force`.
 
 ```bash
 npm view nx version
-npx nx migrate <same-major>
 ```
 
-Inspect the generated `migrations.json` and `package.json` **before** `npx nx migrate --run-migrations`.
+Inspect that release's migrations **before** generating them (`npm pack nx@<ver>` and read `package/migrations.json`, plus nx docs). Look for an `eslint` `^10.0.0` package-update.
 
-Skip the migrate when any of these is true:
+Skip **without** running `npx nx migrate` when any of these is true:
 
 - It is an Nx **major** and nobody asked for it.
 - It rewrites `eslint` to `^10.0.0` (`24.1.0-package-updates` still does this). Stay on ESLint 9 until asked. `eslint-plugin-import`, `eslint-plugin-jsx-a11y`, and `eslint-plugin-react` have no v10 release.
@@ -63,7 +69,9 @@ Skip the migrate when any of these is true:
 
 If you skip, say so on the PR. Keep scoped overrides for Nx exact pins (`smol-toml` 1.9.1, `minimatch` 11.0.10, `semver` 7.8.6) until Nx ships those versions itself.
 
-When you do migrate: run migrations, delete `migrations.json` only if the generators left a completed file you no longer need, then build/test/lint.
+Only run `npx nx migrate <same-major>` when you are taking it. Then inspect the generated `migrations.json` and `package.json` before `npx nx migrate --run-migrations`. After generators finish, delete `migrations.json` only if they left a completed file you no longer need, then build/test/lint.
+
+If you already ran `npx nx migrate` and then skip: undo **only** the migrate edits. Put `nx` / `@nx/*` versions in `package.json` back to the post-step-2 values, restore this repo's existing `migrations.json` (or delete it if migrate created a new one), then `npm install`. Do not `git checkout package.json`; that would drop the same-major bumps from step 2.
 
 ## Validate
 
