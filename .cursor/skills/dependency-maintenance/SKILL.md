@@ -59,7 +59,7 @@ Do not run `npm audit fix --force`.
 npm view nx version
 ```
 
-Inspect that release's migrations **before** generating them (`npm pack nx@<ver>` and read `package/migrations.json`, plus nx docs). Look for an `eslint` `^10.0.0` package-update.
+Inspect that release's migrations **before** generating them. Pack `nx` **and** every installed `@nx/*` plugin at the target version (especially `@nx/eslint`) and read each `package/migrations.json`, plus nx docs. The ESLint 10 rewrite lives in `@nx/eslint` (`24.1.0-package-updates`), not in `nx` itself.
 
 Skip **without** running `npx nx migrate` when any of these is true:
 
@@ -69,9 +69,9 @@ Skip **without** running `npx nx migrate` when any of these is true:
 
 If you skip, say so on the PR. Keep scoped overrides for Nx exact pins (`smol-toml` 1.9.1, `minimatch` 11.0.10, `semver` 7.8.6) until Nx ships those versions itself.
 
-Only run `npx nx migrate <same-major>` when you are taking it. Then inspect the generated `migrations.json` and `package.json` before `npx nx migrate --run-migrations`. After generators finish, delete `migrations.json` only if they left a completed file you no longer need, then build/test/lint.
+Only run `npx nx migrate <same-major>` when you are taking it. Snapshot `package.json` and `migrations.json` first (copy them aside). Then inspect the generated files before `npx nx migrate --run-migrations`. After generators finish, delete `migrations.json` only if they left a completed file you no longer need, then build/test/lint.
 
-If you already ran `npx nx migrate` and then skip: undo **only** the migrate edits. Put `nx` / `@nx/*` versions in `package.json` back to the post-step-2 values, restore this repo's existing `migrations.json` (or delete it if migrate created a new one), then `npm install`. Do not `git checkout package.json`; that would drop the same-major bumps from step 2.
+If you already ran `npx nx migrate` and then skip: restore the snapshots. That reverts every migrate edit (`nx` / `@nx/*`, `eslint` `^10.0.0`, `@eslint/js`, `typescript-eslint`, and anything else generate wrote) and keeps the step-2 same-major bumps. Then `npm install`. Do not `git checkout package.json`; that would drop step 2. If you have no snapshot, restore those keys by hand from the post-step-2 `package.json` / this repo's existing `migrations.json`.
 
 ## Validate
 
