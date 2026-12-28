@@ -1,0 +1,16 @@
+---
+description: Dependency maintenance — Dependabot alerts, same-major upgrades, Nx migrate
+alwaysApply: true
+---
+
+# Dependency maintenance
+
+Full procedure: `.cursor/skills/dependency-maintenance/SKILL.md`. Use `gh`, not GitKraken. Do not mix with release-please PRs.
+
+1. **Alerts** at https://github.com/thompsonsj/slate-serializers/security/dependabot. Trace the parent (`npm ls <pkg>`). Prefer a same-major parent upgrade or dropping an unused optional peer from the lockfile (leftover `@nx/jest` after Vitest). Do not add an override if a parent bump will do.
+2. **Same-major upgrades** via `npm outdated`. Take `Wanted`. Skip majors unless asked (ESLint 10, TypeScript 7, Rollup 5, Slate 0.147+, Babel 8, Nx 25).
+3. **Nx migrate** only for same-major when it does not rewrite `eslint` to 10. `nx migrate 24.1+` still does (`24.1.0-package-updates`). Skip that until asked to take ESLint 10. Same-major Nx is not required just to pick up `semver` 7.8.6 / `minimatch` 11.0.10 / `smol-toml` 1.9.1; those stay as scoped overrides while Nx pins 7.8.5 / 11.0.8 / 1.9.0. glob 8 under `@rollup/plugin-commonjs@25` still has no same-major patch.
+4. If no parent bump exists and Dependabot opened a security PR, merge that PR rather than inventing a pin. Close it as superseded when this repo's maintenance PR already takes the same version.
+5. `overrides` only when a patched version exists, parents cannot take it (exact pin), tests pass, and there is no Dependabot PR. Do not pin an unpatched latest. Do not `--force` Jest / sprintf-js.
+6. Dismiss (`tolerable_risk` / `not_used` / `inaccurate`) when there is no patch, the flagged copy is not the vulnerable code, or it is toolchain-only with no attacker-controlled input. Do not make a cosmetic lockfile change.
+7. `chore:` / `docs:` do not release. `fix:` in a linked package does.
