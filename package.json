@@ -15,9 +15,9 @@
     "dom-serializer": "^3.2.0",
     "domhandler": "^6.0.1",
     "domutils": "^4.1.2",
-    "html-entities": "^2.6.0",
+    "html-entities": "^2.6.3",
     "htmlparser2": "^12.0.0",
-    "postcss": "8.5.34",
+    "postcss": "8.5.35",
     "postcss-js": "^5.1.1",
     "react": ">=16",
     "react-dom": ">=16",
@@ -27,7 +27,7 @@
     "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.17",
+    "@babel/core": "^7.29.21",
     "@babel/preset-react": "^7.29.17",
     "@nx/eslint": "24.0.7",
     "@nx/eslint-plugin": "24.0.7",
@@ -36,11 +36,11 @@
     "@nx/vitest": "24.0.7",
     "@nx/workspace": "24.0.7",
     "@swc-node/register": "1.12.1",
-    "@swc/core": "^1.16.30",
+    "@swc/core": "^1.16.32",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
-    "@types/node": "^25.9.12",
-    "@types/react": "^19.3.3",
+    "@types/node": "^25.9.13",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9.39.5",
@@ -52,14 +52,14 @@
     "globals": "^16.5.0",
     "jiti": "^2.7.0",
     "jsdom": "^29.1.1",
-    "markdown-it": "^15.0.3",
+    "markdown-it": "^15.2.2",
     "ngx-deploy-npm": "^9.2.1",
     "nx": "24.0.7",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "ts-node": "10.9.2",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.75.0",
-    "vite": "^8.4.2",
+    "typescript-eslint": "^8.78.0",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
@@ -70,7 +70,8 @@
   "overrides": {
     "smol-toml": "1.9.1",
     "nx": {
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.10",
+      "semver": "7.8.6"
     },
     "@nx/devkit": {
       "minimatch": "11.0.10"
